@@ -91,7 +91,7 @@ class DemoSeeder extends Seeder
                     ];
                 })->values()->all());
                 if ($date->equalTo($dates->last())) {
-                    Activity::create(['icon' => 'calendar-check', 'text' => "تسجيل حضور $circle->name، {$date->format('d/m/Y')}", 'circle_id' => $circle->id, 'user_id' => $teachers[$c]->id, 'created_at' => $at]);
+                    Activity::create(['icon' => 'calendar-check', 'text' => "تسجيل حضور {$circle->name}، {$date->format('d/m/Y')}", 'circle_id' => $circle->id, 'user_id' => $teachers[$c]->id, 'created_at' => $at]);
                 }
             }
         }

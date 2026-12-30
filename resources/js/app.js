@@ -25,3 +25,5 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
     if (e.target.matches('[data-submit]')) e.target.form.requestSubmit();
 });
+
+if ('autoprint' in document.body.dataset) window.addEventListener('load', () => document.fonts.ready.then(() => window.print()));

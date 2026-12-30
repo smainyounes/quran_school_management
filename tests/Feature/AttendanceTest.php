@@ -36,6 +36,7 @@ class AttendanceTest extends TestCase
         $this->send([$student->id => ['status' => 'late', 'hizb' => '6', 'surah' => 'يس 1-12']])->assertSessionHas('status');
         $this->assertDatabaseHas('attendances', ['student_id' => $student->id, 'status' => 'late', 'hizb' => 6, 'surah' => 'يس 1-12']);
         $this->assertSame(6, $student->fresh()->hizb);
+        $this->assertDatabaseHas('activities', ['text' => 'تسجيل حضور '.$this->circle->name.'، '.today()->format('d/m/Y')]);
         $this->get('/attendance')->assertSee('هذا التقرير محفوظ')->assertSee('يس 1-12');
     }
 

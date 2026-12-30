@@ -35,7 +35,7 @@ class SaveAttendanceReport
 
             $report->touch();
             $this->updateProgress($lines, $date);
-            Activity::record('calendar-check', "تسجيل حضور $circle->name، {$date->format('d/m/Y')}", $circle->id);
+            Activity::record('calendar-check', "تسجيل حضور {$circle->name}، {$date->format('d/m/Y')}", $circle->id);
 
             return $report;
         });

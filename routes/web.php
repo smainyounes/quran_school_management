@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CircleController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
@@ -29,12 +32,14 @@ Route::middleware(['auth:student', 'auth.session'])->group(function () {
 
 // Administration and teachers
 Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
-    Route::view('/dashboard', 'soon')->name('dashboard');
-    Route::view('/activities', 'soon')->name('activities');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/activities', ActivityController::class)->name('activities');
     Route::resource('students', StudentController::class)->only('index', 'show')->whereNumber('student');
 
     Route::get('/attendance', [AttendanceController::class, 'edit'])->name('attendance');
     Route::post('/attendance', [AttendanceController::class, 'store']);
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports');
+    Route::get('/reports/print', [ReportController::class, 'print'])->name('reports.print');
 
     Route::middleware('admin')->group(function () {
         Route::resource('students', StudentController::class)->except('index', 'show')->whereNumber('student');
