@@ -1,0 +1,5 @@
+{{-- Stands alone: it must also work when the database or the built assets do not --}}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ $title }}</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a3a2f;font:1.15rem/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#10261e;padding:1rem;box-sizing:border-box}main{background:#fff;border-radius:14rem 14rem 2.2rem 2.2rem;padding:2.5rem 2rem 3rem;max-width:24rem;width:100%;box-sizing:border-box;text-align:center}img{width:9rem}h1{font-size:1.7rem;line-height:1.4;margin:1rem 0 .3rem}p{color:#52645a;margin:0 0 1.8rem}a{display:inline-block;background:#10261e;color:#fff;border-radius:99px;padding:.6rem 1.8rem;font-weight:600;text-decoration:none}</style></head>
+<body><main><img src="/img/logo.webp" alt=""><h1>{{ $title }}</h1><p>{{ $text }}</p><a href="/">الصفحة الرئيسية</a></main></body></html>

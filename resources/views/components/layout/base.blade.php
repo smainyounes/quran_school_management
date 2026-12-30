@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'public' => false])
 @php $club = App\Models\ClubSetting::current(); @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#0a3a2f">
     <title>{{ $title ? "{$title}، " : '' }}{{ $club->name }}</title>
     <link rel="icon" type="image/webp" href="{{ asset('img/logo.webp') }}">
+    @unless ($public)<meta name="robots" content="noindex">@endunless
     {{ $head ?? '' }}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

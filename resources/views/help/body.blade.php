@@ -18,7 +18,7 @@
         @foreach ($sizes as $size)
             @php $key = "{$part['shot']}-$role-$size"; $picture = $pictures[$key] ?? null; @endphp
             @if ($picture)
-                <figure @class(['relative', 'max-w-[24rem] w-full mx-auto' => $size === 'm' || $narrow, 'lg:hidden' => $both && $size === 'm', 'hidden lg:block' => $both && $size === 'd'])><img src="{{ asset("help/$key.webp") }}?v={{ $picture['v'] }}" width="{{ $picture['w'] }}" height="{{ $picture['h'] }}" @if ($both) loading="lazy" @endif alt="صورة توضيحية: {{ $part['title'] ?? $topic['title'] }}" class="w-full h-auto block rounded-[1.5rem] helpshot">
+                <figure @class(['relative', 'max-w-[24rem] w-full mx-auto' => $size === 'm' || $narrow, 'lg:hidden' => $both && $size === 'm', 'hidden lg:block' => $both && $size === 'd'])><img src="{{ asset("img/help/$key.webp") }}?v={{ $picture['v'] }}" width="{{ $picture['w'] }}" height="{{ $picture['h'] }}" @if ($both) loading="lazy" @endif alt="صورة توضيحية: {{ $part['title'] ?? $topic['title'] }}" class="w-full h-auto block rounded-[1.5rem] helpshot">
                     @foreach ($part['steps'] as $step)@if ($mark = $picture['marks'][$step[0]] ?? null)<span class="pin" style="left:{{ $mark[0] }}%;top:{{ $mark[1] }}%"><span class="stepno">{{ $loop->iteration }}</span></span>@endif @endforeach
                 </figure>
             @endif

@@ -1,58 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Quran club platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Attendance and memorisation tracking for the club: a public page, a space for the administration and the teachers, and a space for students. The interface is in Arabic.
 
-## About Laravel
+Laravel 13, Blade, Tailwind 4 and a little plain JavaScript. Needs PHP 8.3 or later and Node 22 (to build the assets).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Run it on your computer
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seeder=DemoSeeder   # invented people, for trying it out
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Then open http://127.0.0.1:8000. In the demo every password is `demo`:
 
-## Contributing
+| Who | Signs in with |
+| --- | --- |
+| Administration | `admin@nadi.example` |
+| Teacher | `kamel@nadi.example` |
+| Student | the registration number shown in the students list |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+While changing the design, run `npm run dev` beside `php artisan serve`.
 
-## Code of Conduct
+## Put it online
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Point the domain at the `public/` folder, never at the project folder itself.
+2. In `.env` set:
 
-## Security Vulnerabilities
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://the-domain
+   SESSION_SECURE_COOKIE=true
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Keep SQLite, or set `DB_CONNECTION=mysql` with the `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` from the host.
+3. Install and prepare:
 
-## License
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   php artisan key:generate       # the first time only
+   php artisan migrate --force
+   php artisan db:seed --force    # the first time only: club details and levels, no demo people
+   php artisan club:admin         # creates the first administrator
+   php artisan optimize
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   Without Node on the server, run `npm run build` on your computer and upload `public/build`.
+4. Sign in, complete the club details in the settings, then add teachers, circles and students, in that order.
+
+For an update: upload the new code, then run `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force` and `php artisan optimize`.
+
+**Back up the database every day.** It holds the only copy of the attendance records. With SQLite, copy it with `sqlite3 database/database.sqlite ".backup backup.sqlite"`, not by copying the file while the site is in use.
+
+## Good to know
+
+- Forgotten passwords are replaced by the administration, who sees the new one once. No email is sent.
+- A teacher sees only their own circles; the `visibleTo` scopes on the models decide this.
+- A student's current hizb follows their latest session. Correcting an older report does not rewind it.
+- Unsaved attendance is kept in the browser of the device until the report is saved.
+- Do not add a folder to `public/` with the name of a page (such as `help`): the web server would hide the page.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+## User guide
+
+The text is in `app/Support/Guide.php`. The pictures come from the demo; retake them after changing a screen:
+
+```bash
+php artisan migrate:fresh --seeder=DemoSeeder   # erases the local database
+php artisan serve &
+STUDENT=$(php artisan tinker --execute 'echo App\Models\Student::value("registration_number");') node tools/help-shots.js
+```
+
+The tool uses the installed Google Chrome; set `CHROME` to its path if it is somewhere else.

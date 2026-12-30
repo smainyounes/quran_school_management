@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
-const out = 'public/help', marksFile = 'resources/help/marks.json';
+const out = 'public/img/help', marksFile = 'resources/help/marks.json';
 const D = 'dialog ';
 // url, before(page), clip (selector), h: [desktop, phone] height, marks: { step: selector }
 const FIRST = '[data-line]:nth-child(1) ', SECOND = '[data-line]:nth-child(2) ';

@@ -1,6 +1,5 @@
 @php $club = App\Models\ClubSetting::current(); $staff = $as === 'staff'; @endphp
 <x-layout.base title="دخول المنصة">
-    <x-slot:head><meta name="robots" content="noindex"></x-slot:head>
     <main class="relative min-h-dvh bg-deep overflow-hidden grid place-items-center px-4 py-10">
         <svg viewBox="0 0 800 800" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100vw,125vh)] max-w-none" aria-hidden="true">
             @foreach ([170, 215, 260, 305, 350, 395] as $k => $r)@for ($i = 0; $i < 28 + $k * 8; $i++)@php $a = ($i + $k % 2 / 2) / (28 + $k * 8) * 2 * M_PI; @endphp<circle cx="{{ round(400 + $r * cos($a), 1) }}" cy="{{ round(400 + $r * sin($a), 1) }}" r="{{ 7 - $k * .6 }}" fill="{{ ($i * 7 + $k * 5) % 13 === 0 ? '#f4ad1f' : '#1b5a4a' }}" />@endfor @endforeach

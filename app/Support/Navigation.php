@@ -49,9 +49,10 @@ class Navigation
     /** Opens the guide at the topic of the current page. */
     public static function helpUrl(): string
     {
-        $topic = ['teachers' => 'circles', 'users' => 'settings'][self::section((string) Route::currentRouteName())] ?? self::section((string) Route::currentRouteName());
+        $section = self::section((string) Route::currentRouteName());
+        $topic = ['teachers' => 'circles', 'users' => 'settings', 'levels' => 'settings'][$section] ?? $section;
 
-        return route('help', in_array($topic, ['help', 'password', 'levels'], true) ? [] : [$topic]);
+        return route('help', isset(Guide::for(self::role())[$topic]) ? [$topic] : []);
     }
 
     private static function section(string $route): string

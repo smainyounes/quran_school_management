@@ -139,7 +139,7 @@
 .helpshot { box-shadow: 0 0 0 6px #fff; }
 
 .plist { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
-.plist th { text-align: start; border-bottom: 2px solid #0d6e54; padding: 5px; } .plist td { border-bottom: 1px solid #dbe6d9; padding: 5px; }
+.plist th { text-align: start; border-bottom: 2px solid #0d6e54; padding: 5px; } .plist td { border-bottom: 1px solid #dbe6d9; padding: 3px 5px; line-height: 1.5; }
 @page { size: A4; margin: 10mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

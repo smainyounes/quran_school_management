@@ -37,7 +37,7 @@ class HelpTest extends TestCase
                 foreach ($topic['parts'] as $part) {
                     foreach (['d', 'm'] as $size) {
                         $key = "{$part['shot']}-$role-$size";
-                        $this->assertFileExists(public_path("help/$key.webp"));
+                        $this->assertFileExists(public_path("img/help/$key.webp"));
                         $this->assertEqualsCanonicalizing(array_column($part['steps'], 0), array_keys($pictures[$key]['marks']), $key);
                     }
                 }
