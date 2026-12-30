@@ -13,7 +13,7 @@
 </head>
 <body {{ $attributes }}>
     {{ $slot }}
-    <div role="status" aria-live="polite" class="no-print fixed bottom-24 lg:bottom-6 inset-x-0 z-50 flex flex-col items-center gap-2 pointer-events-none px-4">
+    <div role="status" aria-live="polite" class="no-print fixed top-4 inset-x-0 z-50 flex flex-col items-center gap-2 pointer-events-none px-4">
         @foreach (['status' => false, 'problem' => true] as $key => $bad)
             @if (session($key))
                 <div data-toast @class(['pointer-events-auto rounded-full ps-2 pe-6 py-2 font-semibold text-white flex items-center gap-3', $bad ? 'bg-pom' : 'bg-ink'])>
@@ -21,6 +21,7 @@
             @endif
         @endforeach
     </div>
+    <template id="tpl-problem"><div class="pointer-events-auto rounded-full ps-2 pe-6 py-2 font-semibold text-white flex items-center gap-3 bg-pom"><span class="grid place-items-center w-9 h-9 flex-none rounded-full bg-white text-pom"><x-icon name="warning" /></span><span data-text></span></div></template>
     <dialog id="drawer"></dialog>
     <template id="tpl-confirm"><x-drawer title="هل أنت متأكد؟"><p class="text-lg" data-text></p><div class="flex items-center gap-6 mt-7"><x-act type="button" icon="check" class="bad" data-yes>نعم، متأكد</x-act><button type="button" class="quiet" data-close>تراجع</button></div></x-drawer></template>
     @if (session('credentials'))

@@ -6,6 +6,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -22,4 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // An expired page: load it afresh instead of showing a dead end
+        $exceptions->respond(fn (Response $response, Throwable $e, Request $request) => $response->getStatusCode() === 419 && ! $request->expectsJson()
+            ? back()->with('problem', 'بقيت الصفحة مفتوحة مدة طويلة. أعد المحاولة من فضلك.')
+            : $response);
     })->create();

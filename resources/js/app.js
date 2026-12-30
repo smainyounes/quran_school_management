@@ -1,3 +1,4 @@
+import './toast';
 import './drawer';
 import './lists';
 import './attendance';
@@ -19,7 +20,6 @@ document.addEventListener('click', (e) => {
     if (e.target.closest('[data-print]')) window.print();
 });
 
-document.querySelectorAll('[data-toast]').forEach((t) => setTimeout(() => t.remove(), 5000));
 
 // Selects that apply at once
 document.addEventListener('change', (e) => {
