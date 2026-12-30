@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\CircleController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:web,student')->group(function () {
@@ -29,8 +33,15 @@ Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
     Route::view('/activities', 'soon')->name('activities');
     Route::resource('students', StudentController::class)->only('index', 'show')->whereNumber('student');
 
+    Route::get('/attendance', [AttendanceController::class, 'edit'])->name('attendance');
+    Route::post('/attendance', [AttendanceController::class, 'store']);
+
     Route::middleware('admin')->group(function () {
         Route::resource('students', StudentController::class)->except('index', 'show')->whereNumber('student');
         Route::post('/students/{student}/password', [StudentController::class, 'password'])->name('students.password');
+        Route::resource('circles', CircleController::class)->except('show');
+        Route::resource('teachers', TeacherController::class)->except('show', 'destroy');
+        Route::resource('users', UserController::class)->except('show');
+        Route::post('/users/{user}/password', [UserController::class, 'password'])->name('users.password');
     });
 });

@@ -95,8 +95,8 @@
   .say label:has(:focus-visible) { outline: 3px solid #f4ad1f; outline-offset: 2px; }
   .say .present:has(:checked) { @apply bg-zel text-white; } .say .late:has(:checked) { @apply bg-saf text-ink; } .say .absent:has(:checked) { @apply bg-pom text-white; }
 
-  .ring { --p: #0d6e54; --l: #f4ad1f; --a: #b8284a; --none: #cbd8c9; --t: #10261e; }
-  .ring.dark { --p: #a5e3c4; --a: #ff8fa3; --none: #2b6153; --t: #fff; }
+  .halaqa { --p: #0d6e54; --l: #f4ad1f; --a: #b8284a; --none: #cbd8c9; --t: #10261e; }
+  .halaqa.dark { --p: #a5e3c4; --a: #ff8fa3; --none: #2b6153; --t: #fff; }
   .seat { fill: var(--none); }
   .seat.present { fill: var(--p); } .seat.late { fill: var(--l); }
   .seat.absent { fill: transparent; stroke: var(--a); stroke-width: 2.4; }

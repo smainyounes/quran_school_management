@@ -5,7 +5,7 @@
     $two = $n > 34;
 @endphp
 <div {{ $attributes->class(['ring-box relative aspect-square w-full']) }}>
-    <svg viewBox="0 0 200 200" @class(['ring w-full h-full overflow-visible', 'dark' => $dark]) role="img" aria-label="حلقة من {{ App\Support\Arabic::students($n) }}">
+    <svg viewBox="0 0 200 200" @class(['halaqa w-full h-full overflow-visible', 'dark' => $dark]) role="img" aria-label="حلقة من {{ App\Support\Arabic::students($n) }}">
         <path d="M91 23v-9a9 9 0 0 1 18 0v9z" fill="var(--t)" />
         @foreach ($students as $student)
             @php
