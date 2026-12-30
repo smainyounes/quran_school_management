@@ -2,24 +2,21 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\ClubSetting;
+use App\Models\Level;
 use Illuminate\Database\Seeder;
 
+/** What a new installation needs. Sample people come from DemoSeeder. */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! ClubSetting::exists()) {
+            ClubSetting::create(ClubSetting::defaults());
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach (range(1, 5) as $n) {
+            Level::firstOrCreate(['name' => "المستوى $n"]);
+        }
     }
 }

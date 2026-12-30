@@ -2,31 +2,59 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Role;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+/** A staff account: administration or teacher. Students sign in with their own model. */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $fillable = ['name', 'email', 'phone', 'specialty', 'role', 'active', 'password', 'activities_seen_at'];
+
+    protected $hidden = ['password', 'remember_token'];
+
+    protected $attributes = ['active' => true];
+
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            'role' => Role::class,
+            'active' => 'boolean',
             'password' => 'hashed',
+            'activities_seen_at' => 'datetime',
         ];
+    }
+
+    public function circles(): HasMany
+    {
+        return $this->hasMany(Circle::class, 'teacher_id');
+    }
+
+    public function scopeTeachers(Builder $query): void
+    {
+        $query->where('role', Role::Teacher);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === Role::Admin;
+    }
+
+    public function isLastAdmin(): bool
+    {
+        return $this->isAdmin() && $this->active
+            && ! static::where('role', Role::Admin)->where('active', true)->whereKeyNot($this->id)->exists();
+    }
+
+    /** The name without its title, for tight places. */
+    public function shortName(): string
+    {
+        return preg_replace('/^الأستاذة? /u', '', $this->name);
     }
 }
