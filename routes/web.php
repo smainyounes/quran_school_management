@@ -6,8 +6,11 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CircleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LevelController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentSpaceController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +30,7 @@ Route::middleware(['auth:web,student', 'auth.session', 'active'])->group(functio
 
 // Students
 Route::middleware(['auth:student', 'auth.session'])->group(function () {
-    Route::view('/me', 'soon')->name('me');
+    Route::get('/me', StudentSpaceController::class)->name('me');
 });
 
 // Administration and teachers
@@ -48,5 +51,8 @@ Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
         Route::resource('teachers', TeacherController::class)->except('show', 'destroy');
         Route::resource('users', UserController::class)->except('show');
         Route::post('/users/{user}/password', [UserController::class, 'password'])->name('users.password');
+        Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::resource('levels', LevelController::class)->except('index', 'show');
     });
 });
