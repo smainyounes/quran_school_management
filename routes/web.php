@@ -1,7 +1,29 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('guest:web,student')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
+});
+
+// Staff and students
+Route::middleware(['auth:web,student', 'auth.session', 'active'])->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/home', fn () => redirect()->route(auth('student')->check() ? 'me' : 'dashboard'))->name('home');
+    Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
+    Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+});
+
+// Students
+Route::middleware(['auth:student', 'auth.session'])->group(function () {
+    Route::view('/me', 'soon')->name('me');
+});
+
+// Administration and teachers
+Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
+    Route::view('/dashboard', 'soon')->name('dashboard');
+    Route::view('/activities', 'soon')->name('activities');
 });

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Once;
 
 /** The club's own details: a single row. */
 class ClubSetting extends Model
@@ -10,6 +11,11 @@ class ClubSetting extends Model
     protected $fillable = [
         'name', 'parent', 'town', 'school_year', 'phone', 'whatsapp', 'email', 'address', 'hours', 'facebook', 'sheikh',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Once::flush());
+    }
 
     public static function current(): self
     {

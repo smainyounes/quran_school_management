@@ -7,6 +7,9 @@
         "dev": "vite"
     },
     "devDependencies": {
+        "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+        "@fontsource/reem-kufi": "^6.0.1",
+        "@phosphor-icons/core": "^2.1.1",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
