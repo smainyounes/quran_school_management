@@ -2,7 +2,7 @@
 
 Attendance and memorisation tracking for the club: a public page, a space for the administration and the teachers, and a space for students. The interface is in Arabic.
 
-Laravel 13, Blade, Tailwind 4 and a little plain JavaScript. Needs PHP 8.3 or later and Node 22 (to build the assets).
+Laravel 13, Blade, Tailwind 4 and a little plain JavaScript. Needs PHP 8.4.1 or later and Node 22 (to build the assets).
 
 ## Run it on your computer
 
