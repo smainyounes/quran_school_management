@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Circle extends Model
 {
@@ -30,6 +31,11 @@ class Circle extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
+    }
+
+    public function latestReport(): HasOne
+    {
+        return $this->hasOne(Report::class)->ofMany('held_on', 'max');
     }
 
     public function scopeVisibleTo(Builder $query, User $user): void

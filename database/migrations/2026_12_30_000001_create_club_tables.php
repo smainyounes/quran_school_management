@@ -42,6 +42,7 @@ return new class extends Migration
             $table->char('registration_number', 8)->unique();
             $table->string('first_name');
             $table->string('last_name');
+            $table->string('search')->index(); // the name without hamzas and marks, see Arabic::plain
             $table->char('gender', 1);
             $table->date('birth_date');
             $table->foreignId('circle_id')->constrained()->restrictOnDelete();

@@ -26,7 +26,7 @@ class LoginRequest extends FormRequest
 
         $student = $this->input('as') === 'student';
         [$guard, $other, $column] = $student ? ['student', 'web', 'registration_number'] : ['web', 'student', 'email'];
-        $credentials = [$column => trim($this->input('login')), 'password' => $this->input('password')];
+        $credentials = [$column => Str::lower(trim($this->input('login'))), 'password' => $this->input('password')];
 
         if (! Auth::guard($guard)->validate($credentials)) {
             RateLimiter::hit($this->throttleKey());

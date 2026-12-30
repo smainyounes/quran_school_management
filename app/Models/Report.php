@@ -33,6 +33,12 @@ class Report extends Model
         return $this->hasMany(Attendance::class);
     }
 
+    /** Student id => status, for colouring the ring. */
+    public function statuses(): array
+    {
+        return $this->attendances->pluck('status', 'student_id')->all();
+    }
+
     public function scopeVisibleTo(Builder $query, User $user): void
     {
         if (! $user->isAdmin()) {

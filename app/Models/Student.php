@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DateOnly;
+use App\Support\Arabic;
 use Database\Factories\StudentFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,6 +24,11 @@ class Student extends Authenticatable
     ];
 
     protected $hidden = ['password', 'remember_token'];
+
+    protected static function booted(): void
+    {
+        static::saving(fn (self $student) => $student->search = Arabic::plain($student->fullName().' '.$student->registration_number));
+    }
 
     protected function casts(): array
     {
@@ -49,6 +55,14 @@ class Student extends Authenticatable
     {
         if (! $user->isAdmin()) {
             $query->whereRelation('circle', 'teacher_id', $user->id);
+        }
+    }
+
+    /** Every word must appear, in any order. */
+    public function scopeSearch(Builder $query, ?string $text): void
+    {
+        foreach (preg_split('/\s+/', Arabic::plain((string) $text), -1, PREG_SPLIT_NO_EMPTY) as $word) {
+            $query->whereLike('search', '%'.addcslashes($word, '%_\\').'%');
         }
     }
 

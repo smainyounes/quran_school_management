@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:web,student')->group(function () {
@@ -26,4 +27,10 @@ Route::middleware(['auth:student', 'auth.session'])->group(function () {
 Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
     Route::view('/dashboard', 'soon')->name('dashboard');
     Route::view('/activities', 'soon')->name('activities');
+    Route::resource('students', StudentController::class)->only('index', 'show')->whereNumber('student');
+
+    Route::middleware('admin')->group(function () {
+        Route::resource('students', StudentController::class)->except('index', 'show')->whereNumber('student');
+        Route::post('/students/{student}/password', [StudentController::class, 'password'])->name('students.password');
+    });
 });
