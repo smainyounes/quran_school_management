@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CircleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HelpController;
 use App\Http\Controllers\LevelController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
@@ -24,6 +25,8 @@ Route::middleware('guest:web,student')->group(function () {
 Route::middleware(['auth:web,student', 'auth.session', 'active'])->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/home', fn () => redirect()->route(auth('student')->check() ? 'me' : 'dashboard'))->name('home');
+    Route::get('/help/print', [HelpController::class, 'print'])->name('help.print');
+    Route::get('/help/{topic?}', [HelpController::class, 'show'])->name('help');
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 });

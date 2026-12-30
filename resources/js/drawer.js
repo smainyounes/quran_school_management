@@ -25,7 +25,7 @@ document.addEventListener('click', (e) => {
     const link = e.target.closest('[data-drawer]');
     if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
         e.preventDefault();
-        const url = link.dataset.drawer || link.getAttribute('href');
+        const url = link.getAttribute('href') || link.dataset.drawer;
         open(url).catch(() => location.assign(url));
     }
 });
