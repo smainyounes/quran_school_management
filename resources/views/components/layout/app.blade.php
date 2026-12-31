@@ -25,7 +25,7 @@
             <button type="button" class="flex items-center gap-2 ps-2" data-template="tpl-account" aria-label="حسابي"><x-arch :name="$name" /><span class="hidden xl:block font-semibold max-w-[8rem] truncate">{{ $user?->shortName() ?? $name }}</span></button>
         </div>
     </header>
-    <main class="max-w-[84rem] mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-32 lg:pb-16">{{ $slot }}</main>
+    <main class="max-w-[84rem] mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-32 lg:pb-16">{{ $slot }}<x-credit class="mt-14 text-center text-sm text-mute" /></main>
     <nav class="no-print lg:hidden fixed bottom-3 inset-x-3 z-20 bg-ink text-white rounded-[1.8rem] p-1.5 flex" aria-label="التنقل">
         @foreach ($phone as $item)
             <a href="{{ route($item['route']) }}" @if (Navigation::isActive($item)) aria-current="page" @endif @class(['flex-1 rounded-[1.4rem] py-1.5 flex flex-col items-center text-xs font-semibold', 'bg-saf text-ink' => Navigation::isActive($item)])><span class="text-xl"><x-icon :name="$item['icon']" /></span>{{ $item['label'] }}</a>
