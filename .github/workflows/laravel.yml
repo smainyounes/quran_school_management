@@ -29,6 +29,26 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
+      # On the first publish the deploy action asks for its state file. This server resets the
+      # connection when a file is missing, and the action then fails with "ECONNRESET (data socket)".
+      # So create an empty state when there is none (curl answers 78: file not found).
+      - name: Prepare the FTP sync state
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          url="ftp://$FTP_SERVER/.ftp-deploy-sync-state.json"
+          code=0
+          curl -sS --head --connect-timeout 30 --user "$FTP_USERNAME:$FTP_PASSWORD" "$url" > /dev/null || code=$?
+          if [ "$code" -eq 78 ]; then
+            echo '{"description":"DO NOT DELETE THIS FILE. It tracks what has been deployed.","version":"1.0.0","generatedTime":0,"data":[]}' |
+              curl -sS --retry 3 --connect-timeout 30 --user "$FTP_USERNAME:$FTP_PASSWORD" --upload-file - "$url"
+            echo "First publish: empty state created"
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+
       - name: Deploy to cPanel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
