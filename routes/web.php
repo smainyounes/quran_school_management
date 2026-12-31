@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HelpController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LevelController;
+use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudentController;
@@ -18,6 +19,8 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
+// Fetched without cookies: with the web middleware each request would start a new session
+Route::get('/manifest.webmanifest', ManifestController::class)->withoutMiddleware('web')->name('manifest');
 
 Route::middleware('guest:web,student')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

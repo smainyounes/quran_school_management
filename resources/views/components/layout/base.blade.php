@@ -8,7 +8,14 @@
     <meta name="theme-color" content="#0a3a2f">
     <title>{{ $title ? "{$title}، " : '' }}{{ $club->name }}</title>
     <link rel="icon" type="image/webp" href="{{ asset('img/logo.webp') }}">
-    @unless ($public)<meta name="robots" content="noindex">@endunless
+    @unless ($public)
+        <meta name="robots" content="noindex">
+        <link rel="manifest" href="{{ route('manifest', absolute: false) }}">
+        <link rel="apple-touch-icon" href="{{ asset('img/icons/apple-180.png') }}">
+        <meta name="apple-mobile-web-app-title" content="النادي القرآني">
+        {{-- The browser may offer this before the scripts are ready --}}
+        <script>addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.installPrompt = e; dispatchEvent(new Event('install-ready')); });</script>
+    @endunless
     {{ $head ?? '' }}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

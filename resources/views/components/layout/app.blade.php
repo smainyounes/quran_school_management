@@ -32,9 +32,18 @@
         @endforeach
         @if ($rest)<button type="button" data-template="tpl-more" @class(['flex-1 rounded-[1.4rem] py-1.5 flex flex-col items-center text-xs font-semibold', 'bg-saf text-ink' => ! $inPhone])><span class="text-xl"><x-icon name="dots-three" /></span>المزيد</button>@endif
     </nav>
+    <template id="tpl-install"><x-drawer title="ثبّت المنصة على هاتفك">
+        <div class="flex items-center gap-4"><img src="{{ asset('img/icons/icon-192.png') }}" alt="" width="192" height="192" class="w-20 h-20 flex-none"><p class="text-lg">تفتحها من الشاشة الرئيسية بلمسة واحدة، مثل أي تطبيق.</p></div>
+        <div data-android class="flex items-center gap-6 mt-7"><x-act type="button" icon="download-simple" data-install>تثبيت</x-act><button type="button" class="quiet" data-close>ليس الآن</button></div>
+        <div data-apple class="mt-6"><ol class="space-y-4 text-lg">
+            <li class="flex gap-3"><span class="stepno">1</span><span>اضغط زر المشاركة <span class="inline-block align-middle text-2xl text-zel"><x-icon name="export" /></span> في المتصفح.</span></li>
+            <li class="flex gap-3"><span class="stepno">2</span><span>اختر «إضافة إلى الشاشة الرئيسية» <span class="inline-block align-middle text-2xl text-zel"><x-icon name="plus-square" /></span>.</span></li>
+            <li class="flex gap-3"><span class="stepno">3</span><span>اضغط «إضافة».</span></li></ol>
+            <x-act type="button" class="mt-7" data-close>فهمت</x-act></div>
+    </x-drawer></template>
     <template id="tpl-more"><x-drawer title="المزيد"><x-nav-links :items="$rest" /></x-drawer></template>
     <template id="tpl-account"><x-drawer :title="$name">
         <p class="text-mute mb-4">{{ $user?->role->label() ?? 'طالب' }}</p><x-nav-links :items="Navigation::extra()" />
-        <div class="flex flex-col items-start mt-3"><a href="{{ route('password.edit') }}" data-drawer class="quiet"><x-icon name="lock-key" />تغيير كلمة المرور</a>
+        <div class="flex flex-col items-start mt-3"><button type="button" class="quiet" data-install-open hidden><x-icon name="device-mobile" />تثبيت المنصة على الهاتف</button><a href="{{ route('password.edit') }}" data-drawer class="quiet"><x-icon name="lock-key" />تغيير كلمة المرور</a>
         <form method="post" action="{{ route('logout') }}">@csrf<button class="quiet bad"><x-icon name="sign-out" />تسجيل الخروج</button></form></div></x-drawer></template>
 </x-layout.base>

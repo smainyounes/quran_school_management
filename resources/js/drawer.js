@@ -1,8 +1,8 @@
 // Links marked data-drawer open in the side panel. Without JavaScript they are ordinary pages.
-const drawer = document.getElementById('drawer');
+export const drawer = document.getElementById('drawer');
 const headers = { 'X-Drawer': '1', 'X-Requested-With': 'XMLHttpRequest' };
 
-function show(html) {
+export function show(html) {
     drawer.innerHTML = html;
     if (!drawer.open) drawer.showModal();
     drawer.scrollTop = 0;

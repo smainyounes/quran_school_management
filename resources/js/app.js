@@ -2,6 +2,7 @@ import './toast';
 import './drawer';
 import './lists';
 import './attendance';
+import './install';
 
 // Bring the chosen item of a sideways-scrolling row into view
 document.querySelectorAll('.pick [aria-current], [data-center]').forEach((el) => {
