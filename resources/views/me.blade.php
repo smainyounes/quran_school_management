@@ -1,5 +1,6 @@
 @php use App\Enums\AttendanceStatus; use App\Models\Student; use App\Support\Arabic; $left = Student::MAX_HIZB - $student->hizb; @endphp
 <x-layout.app title="حفظي">
+    <x-install-button class="bg-white rounded-full px-5 mb-6" />
     <section class="bg-deep text-white rounded-[2.5rem] p-6 sm:p-10 mb-6 grid lg:grid-cols-[1fr_34rem] gap-8 items-center">
         <div><p class="text-mint text-lg">السلام عليكم، {{ $student->first_name }}</p><h1 class="font-sans! font-bold! text-4xl sm:text-6xl leading-tight! mt-2">{{ $student->hizb ? 'حفظت' : 'بداية' }} <span class="text-saf">{{ $student->hizb ? Arabic::hizbs($student->hizb) : 'موفقة' }}</span></h1>
             <p class="text-lg mt-3">{{ $left ? 'هدفك القادم: الحزب '.($student->hizb + 1).'. بقي '.Arabic::hizbs($left).' لختم القرآن الكريم.' : 'ختمت القرآن الكريم، بارك الله فيك.' }}</p>

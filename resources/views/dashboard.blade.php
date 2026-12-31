@@ -5,6 +5,7 @@
     $top = max(1, ...$spread);
 @endphp
 <x-layout.app title="اليوم">
+    <x-install-button class="bg-white rounded-full px-5 mb-6" />
     <section class="flex flex-wrap items-end justify-between gap-6 mb-8">
         <div>
             @if ($last)

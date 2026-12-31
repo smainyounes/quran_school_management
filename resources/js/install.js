@@ -1,10 +1,11 @@
-// Installing the platform on a phone. The sheet exists only in the signed-in layout, so never on the public page.
+// Installing the platform on a phone. The public page has neither the sheet nor its buttons.
+// The sign-in page has the button; only signed-in people are also offered the sheet by itself.
 import { drawer, show } from './drawer';
 
 const KEY = 'install-later', DAYS = 14;
 const sheet = document.getElementById('tpl-install');
 const phone = matchMedia('(pointer: coarse) and (max-width: 1023px)');
-const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 if (document.querySelector('link[rel=manifest]')) navigator.serviceWorker?.register('/sw.js').catch(() => {});
@@ -27,15 +28,19 @@ function offer() {
     if (available() && !snoozed() && !drawer.open && !document.activeElement?.matches('input, select, textarea')) openSheet();
 }
 
-if (sheet && !installed) {
+if (sheet && 'auto' in sheet.dataset && !installed) {
     window.addEventListener('install-ready', () => setTimeout(offer, 1200));
     setTimeout(offer, window.installPrompt || apple ? 1200 : 2500);
-    window.addEventListener('appinstalled', () => snooze(3650));
 }
 
+window.addEventListener('appinstalled', () => { snooze(3650); installed = true; reveal(); });
+
+const reveal = () => document.querySelectorAll('[data-install-open]').forEach((b) => { b.hidden = !available(); });
+reveal();
+phone.addEventListener('change', reveal);
+
 document.addEventListener('click', async (e) => {
-    // The account and "more" panels keep a way back to the sheet after "not now"
-    if (e.target.closest('[data-template]')) drawer.querySelectorAll('[data-install-open]').forEach((b) => { b.hidden = !available(); });
+    if (e.target.closest('[data-template]')) reveal(); // the panel that just opened may hold a button
     if (e.target.closest('[data-install-open]')) return openSheet();
     if (!e.target.closest('[data-install]')) return;
     const prompt = window.installPrompt;

@@ -60,7 +60,7 @@ For an update: upload the new code, then run `composer install --no-dev --optimi
 
 ## Install on a phone
 
-Signed-in people on a phone are offered to install the platform; "not now" hides the offer for 14 days, and the account panel keeps a link to it. The installed app opens on the sign-in page, or in the person's own space if they are still signed in. A real installation needs HTTPS. Over plain HTTP, such as a phone opening `http://192.168.x.x:8000`, the sheet still appears but explains the browser's menu, and the result is only a shortcut. The parts are `ManifestController`, `resources/js/install.js`, `public/sw.js` and `public/offline.html`; after changing the offline page, raise the number of `CACHE` in `sw.js`.
+Signed-in people on a phone are offered to install the platform; "not now" hides the offer for 14 days, and a button for it stays on the sign-in page, on the first page after it, and in the account and "more" panels. The installed app opens on the sign-in page, or in the person's own space if they are still signed in. A real installation needs HTTPS. Over plain HTTP, such as a phone opening `http://192.168.x.x:8000`, the sheet still appears but explains the browser's menu, and the result is only a shortcut. The parts are `ManifestController`, `resources/js/install.js`, `public/sw.js` and `public/offline.html`; after changing the offline page, raise the number of `CACHE` in `sw.js`.
 
 ## Good to know
 

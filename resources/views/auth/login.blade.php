@@ -12,8 +12,10 @@
                 <div class="relative"><x-field name="password" type="password" label="كلمة المرور" dir="ltr" autocomplete="current-password" /><button type="button" class="round absolute end-1.5 top-2" data-show-password aria-label="إظهار كلمة المرور"><x-icon name="eye" /></button></div>
                 <label class="flex items-center gap-3 px-4 font-semibold"><input type="checkbox" name="remember" value="1" class="w-5 h-5 accent-zel"> أبقني داخلاً على هذا الجهاز</label>
                 <button class="act w-full justify-between">دخول<i><x-icon name="arrow-left" /></i></button></form>
-            <p class="text-sm text-mute mt-6">نسيت كلمة المرور؟ اطلب من الإدارة كلمة جديدة.</p>
+            <x-install-button class="mt-4" />
+            <p class="text-sm text-mute mt-4">نسيت كلمة المرور؟ اطلب من الإدارة كلمة جديدة.</p>
             @if (Route::has('landing'))<a class="quiet" href="{{ route('landing') }}">عن النادي</a>@endif
         </section>
     </main>
+    <x-install-sheet />
 </x-layout.base>

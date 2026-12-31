@@ -25,12 +25,12 @@ class InstallTest extends TestCase
 
     public function test_only_signed_in_people_are_offered_to_install(): void
     {
-        $this->get('/')->assertDontSee('tpl-install')->assertDontSee('rel="manifest"', false);
-        $this->get('/login')->assertDontSee('tpl-install');
+        $this->get('/')->assertDontSee('data-install-open')->assertDontSee('tpl-install')->assertDontSee('rel="manifest"', false);
+        $this->get('/login')->assertSee('data-install-open')->assertDontSee('data-auto');
         foreach ([[User::factory()->admin()->create(), 'web', '/dashboard'], [User::factory()->create(), 'web', '/dashboard'], [Student::factory()->create(), 'student', '/me']] as [$person, $guard, $page]) {
             $this->flushSession();
             auth('web')->forgetUser();
-            $this->actingAs($person, $guard)->get($page)->assertOk()->assertSee('tpl-install');
+            $this->actingAs($person, $guard)->get($page)->assertOk()->assertSee('data-install-open')->assertSee('data-auto');
         }
     }
 }
