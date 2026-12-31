@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /** What a new installation needs. Sample people come from DemoSeeder. */
+/** What every new installation needs, production included. Invented people are only in DemoSeeder. */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void

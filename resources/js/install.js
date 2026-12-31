@@ -9,14 +9,17 @@ const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(
 
 if (document.querySelector('link[rel=manifest]')) navigator.serviceWorker?.register('/sw.js').catch(() => {});
 
-const available = () => !!sheet && phone.matches && !installed && (apple || !!window.installPrompt);
+const available = () => !!sheet && phone.matches && !installed;
 const snoozed = () => { try { return Date.now() < +localStorage.getItem(KEY); } catch { return false; } };
-const snooze = () => { try { localStorage.setItem(KEY, Date.now() + DAYS * 864e5); } catch { /* storage is blocked */ } };
+const snooze = (days = DAYS) => { try { localStorage.setItem(KEY, Date.now() + days * 864e5); } catch { /* storage is blocked */ } };
 
 function openSheet() {
     show(sheet.innerHTML);
-    drawer.querySelector(apple ? '[data-android]' : '[data-apple]').remove();
-    drawer.addEventListener('close', snooze, { once: true });
+    // The button needs the browser's own offer. Without it (iPhone, Firefox, or a page
+    // that is not on HTTPS) the sheet explains how to do it from the browser's menu.
+    const way = window.installPrompt ? 'button' : apple ? 'apple' : 'menu';
+    drawer.querySelectorAll('[data-way]').forEach((el) => el.dataset.way !== way && el.remove());
+    drawer.addEventListener('close', () => snooze(), { once: true });
 }
 
 // Never over another panel or while someone is typing
@@ -26,7 +29,8 @@ function offer() {
 
 if (sheet && !installed) {
     window.addEventListener('install-ready', () => setTimeout(offer, 1200));
-    if (window.installPrompt || apple) setTimeout(offer, 1200);
+    setTimeout(offer, window.installPrompt || apple ? 1200 : 2500);
+    window.addEventListener('appinstalled', () => snooze(3650));
 }
 
 document.addEventListener('click', async (e) => {
