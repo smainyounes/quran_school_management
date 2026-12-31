@@ -46,13 +46,13 @@ While changing the design, run `npm run dev` beside `php artisan serve`.
    composer install --no-dev --optimize-autoloader
    php artisan key:generate       # the first time only
    php artisan migrate --force
-   php artisan db:seed --force    # the first time only: club details and levels, no demo people
-   php artisan club:admin         # creates the first administrator
+   php artisan db:seed --force    # the first time only: club details, levels and the first administrator
    php artisan optimize
    ```
 
    Without Node on the server, run `npm run build` on your computer and upload `public/build`.
-4. Sign in, complete the club details in the settings, then add teachers, circles and students, in that order.
+4. Sign in as `admin@gmail.com` with the password `password`, and **change the password at once** from the account panel: anyone who reads this file knows it. The e-mail can be changed under "الحسابات". To choose your own from the start, run `php artisan club:admin` before `db:seed`.
+5. Complete the club details in the settings, then add teachers, circles and students, in that order.
 
 For an update: upload the new code, then run `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force` and `php artisan optimize`.
 

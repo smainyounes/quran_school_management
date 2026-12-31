@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\ClubSetting;
 use App\Models\Level;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /** What a new installation needs. Sample people come from DemoSeeder. */
@@ -17,6 +19,11 @@ class DatabaseSeeder extends Seeder
 
         foreach (range(1, 5) as $n) {
             Level::firstOrCreate(['name' => "المستوى $n"]);
+        }
+
+        // Only while there is none: seeding again must not bring back a known password
+        if (! User::where('role', Role::Admin)->exists()) {
+            $this->call(AdminSeeder::class);
         }
     }
 }
