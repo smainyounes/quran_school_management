@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // The app on Google Play: the SHA-256 fingerprints are separated by commas
+    'android' => [
+        'package' => env('ANDROID_PACKAGE'),
+        'fingerprints' => env('ANDROID_FINGERPRINTS'),
+    ],
+
 ];

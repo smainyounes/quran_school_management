@@ -41,8 +41,6 @@ class Report extends Model
 
     public function scopeVisibleTo(Builder $query, User $user): void
     {
-        if (! $user->isAdmin()) {
-            $query->whereRelation('circle', 'teacher_id', $user->id);
-        }
+        $query->whereHas('circle', fn (Builder $circle) => $circle->visibleTo($user));
     }
 }

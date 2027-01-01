@@ -39,7 +39,7 @@ class Student extends Authenticatable
 
     protected function casts(): array
     {
-        return ['birth_date' => DateOnly::class, 'hizb' => 'integer', 'password' => 'hashed'];
+        return ['birth_date' => DateOnly::class, 'deletion_requested_at' => 'datetime', 'hizb' => 'integer', 'password' => 'hashed'];
     }
 
     public function circle(): BelongsTo
@@ -60,9 +60,7 @@ class Student extends Authenticatable
     /** Administration sees every student, a teacher only those of their circles. */
     public function scopeVisibleTo(Builder $query, User $user): void
     {
-        if (! $user->isAdmin()) {
-            $query->whereRelation('circle', 'teacher_id', $user->id);
-        }
+        $query->whereHas('circle', fn (Builder $circle) => $circle->visibleTo($user));
     }
 
     /** Every word must appear, in any order. */

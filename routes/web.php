@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AccountDeletionController;
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\AssetLinksController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -21,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
 Route::get('/privacy/{language?}', PrivacyController::class)->whereIn('language', ['en'])->name('privacy');
+Route::get('/.well-known/assetlinks.json', AssetLinksController::class)->withoutMiddleware('web');
 // Fetched without cookies: with the web middleware each request would start a new session
 Route::get('/manifest.webmanifest', ManifestController::class)->withoutMiddleware('web')->name('manifest');
 
@@ -37,6 +40,9 @@ Route::middleware(['auth:web,student', 'auth.session', 'active'])->group(functio
     Route::get('/help/{topic?}', [HelpController::class, 'show'])->name('help');
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+    Route::get('/account/deletion', [AccountDeletionController::class, 'show'])->name('account.deletion');
+    Route::post('/account/deletion', [AccountDeletionController::class, 'store'])->middleware('throttle:10,1');
+    Route::delete('/account/deletion', [AccountDeletionController::class, 'cancel']);
 });
 
 // Students
@@ -64,6 +70,7 @@ Route::middleware(['auth:web', 'auth.session', 'active'])->group(function () {
         Route::post('/users/{user}/password', [UserController::class, 'password'])->name('users.password');
         Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::delete('/deletion-requests/{type}/{id}', [AccountDeletionController::class, 'dismiss'])->whereIn('type', ['student', 'user'])->whereNumber('id')->name('deletions.dismiss');
         Route::resource('levels', LevelController::class)->except('index', 'show');
     });
 });

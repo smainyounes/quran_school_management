@@ -89,6 +89,6 @@ class StudentController extends Controller
 
     private function form(Student $student): View
     {
-        return view('students.form', ['student' => $student, 'circles' => Circle::orderBy('id')->pluck('name', 'id'), 'levels' => Level::orderBy('id')->pluck('name', 'id')]);
+        return view('students.form', ['student' => $student, 'circles' => Circle::where('is_test', $student->circle?->is_test ?? false)->orderBy('id')->pluck('name', 'id'), 'levels' => Level::orderBy('id')->pluck('name', 'id')]);
     }
 }

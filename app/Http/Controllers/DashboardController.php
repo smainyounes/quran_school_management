@@ -35,7 +35,16 @@ class DashboardController extends Controller
             'waiting' => $circles->filter(fn (Circle $c) => $c->students->isNotEmpty() && ! $reportedToday->contains($c->id))->values(),
             'spread' => array_map(fn ($i) => $hizbs->filter(fn ($h) => $h > $i * 10 && $h <= $i * 10 + 10)->count(), range(0, 5)),
             'care' => $this->needingCare($user),
+            'deletions' => $user->isAdmin() ? $this->deletionRequests() : collect(),
         ]);
+    }
+
+    /** Accounts whose owners asked for deletion, the oldest request first. */
+    private function deletionRequests(): Collection
+    {
+        $asked = fn (string $model) => $model::whereNotNull('deletion_requested_at')->get()->toBase();
+
+        return $asked(Student::class)->concat($asked(User::class))->sortBy('deletion_requested_at')->values();
     }
 
     /** Students absent twice or more in their last ten sessions, the most absent first. */

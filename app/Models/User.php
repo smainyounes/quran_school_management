@@ -29,6 +29,7 @@ class User extends Authenticatable
             'active' => 'boolean',
             'password' => 'hashed',
             'activities_seen_at' => 'datetime',
+            'deletion_requested_at' => 'datetime',
         ];
     }
 

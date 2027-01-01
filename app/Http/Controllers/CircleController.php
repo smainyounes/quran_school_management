@@ -14,7 +14,7 @@ class CircleController extends Controller
 {
     public function index(): View
     {
-        return view('circles.index', ['circles' => Circle::with('teacher', 'students', 'latestReport.attendances')->orderBy('id')->get()]);
+        return view('circles.index', ['circles' => Circle::where('is_test', false)->with('teacher', 'students', 'latestReport.attendances')->orderBy('id')->get()]);
     }
 
     public function create(): View

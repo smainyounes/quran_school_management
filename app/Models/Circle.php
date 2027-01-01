@@ -17,6 +17,11 @@ class Circle extends Model
 
     protected $fillable = ['name', 'teacher_id'];
 
+    protected function casts(): array
+    {
+        return ['is_test' => 'boolean'];
+    }
+
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'teacher_id');
@@ -38,11 +43,10 @@ class Circle extends Model
         return $this->hasOne(Report::class)->ofMany('held_on', 'max');
     }
 
+    /** The administration does not see the circle of the test accounts (TestAccountsSeeder). */
     public function scopeVisibleTo(Builder $query, User $user): void
     {
-        if (! $user->isAdmin()) {
-            $query->where('teacher_id', $user->id);
-        }
+        $user->isAdmin() ? $query->where('is_test', false) : $query->where('teacher_id', $user->id);
     }
 
     public function teacherName(): string

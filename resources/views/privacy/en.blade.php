@@ -37,12 +37,14 @@
     <p>We keep the data of students and teachers while they are with the club. When an account is deleted, its data is removed from the platform immediately. Notifications are deleted after 30 days. A copy may remain in backups until newer ones replace them.</p>
 
     <h2 id="delete">Requesting deletion of an account and its data</h2>
-    <p>Any user, or a student's guardian, can ask for an account to be deleted:</p>
+    <p><b>Inside the platform:</b> open your account at the top of the page, choose <bdi>«حذف الحساب»</bdi> (delete account) and confirm with your password.</p>
+    <p><b>Without signing in:</b> any user, or a student's guardian, can ask the club:</p>
     <ol class="list-decimal ps-6">
         <li>Contact the club in one of the ways listed below.</li>
         <li>Give the full name, and the registration number for a student account.</li>
-        <li>We confirm your identity, then delete the account within 30 days at most.</li>
+        <li>We confirm your identity, then delete the account.</li>
     </ol>
+    <p class="mt-3">In both cases we carry out the request within 30 days at most.</p>
     <p class="mt-3">Deleting a student account deletes the personal data, the attendance and memorisation record, and the teachers' remarks. Deleting a teacher account deletes the personal data; the reports of their circles remain, without their name.</p>
 
     <h2>Contact us</h2>

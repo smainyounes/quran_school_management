@@ -17,7 +17,7 @@ class Activity extends Model
 
     public static function record(string $icon, string $text, ?int $circleId = null): void
     {
-        static::create(['icon' => $icon, 'text' => $text, 'circle_id' => $circleId, 'user_id' => auth()->id()]);
+        static::create(['icon' => $icon, 'text' => $text, 'circle_id' => $circleId, 'user_id' => auth('web')->id()]);
         static::where('created_at', '<', now()->subDays(self::KEPT_DAYS))->delete();
     }
 
@@ -29,9 +29,9 @@ class Activity extends Model
 
     public function scopeVisibleTo(Builder $query, User $user): void
     {
-        if (! $user->isAdmin()) {
-            $query->whereIn('circle_id', $user->circles()->select('id'));
-        }
+        $user->isAdmin()
+            ? $query->where(fn (Builder $q) => $q->whereNull('circle_id')->orWhereIn('circle_id', Circle::visibleTo($user)->select('id')))
+            : $query->whereIn('circle_id', $user->circles()->select('id'));
     }
 
     /** New to this person: later than their last look, and not their own doing. */

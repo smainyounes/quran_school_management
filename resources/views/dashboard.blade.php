@@ -6,6 +6,14 @@
 @endphp
 <x-layout.app title="اليوم">
     <x-install-button class="bg-white rounded-full px-5 mb-6" />
+    @if ($deletions->isNotEmpty())
+        <section class="sheetbox mb-8"><h2 class="text-2xl font-bold">طلبات حذف الحساب</h2><p class="text-mute mb-2">وعدت سياسة الخصوصية بتنفيذها خلال 30 يوماً. تأكد من هوية صاحب الطلب أولاً.</p>
+            @foreach ($deletions as $person)
+                @php $isStudent = $person instanceof App\Models\Student; $name = $isStudent ? $person->fullName() : $person->name; @endphp
+                <div class="row md:grid-cols-[1fr_auto]"><div class="flex items-center gap-4"><x-arch :name="$name" /><span><b class="block text-lg leading-snug">{{ $name }}</b><span class="text-sm text-mute">{{ $isStudent ? 'طالب' : $person->role->label() }}، <bdi>{{ $person->deletion_requested_at->format('d/m/Y') }}</bdi></span></span></div>
+                    <div class="flex flex-wrap gap-x-5 max-md:ps-15"><x-delete :action="route($isStudent ? 'students.destroy' : 'users.destroy', $person)" :confirm="'سيُحذف حساب '.$name.' وبياناته نهائياً.'" label="حذف نهائي" /><form method="post" action="{{ route('deletions.dismiss', [$isStudent ? 'student' : 'user', $person->id]) }}">@csrf @method('delete')<button class="quiet">إبقاء الحساب</button></form></div></div>
+            @endforeach</section>
+    @endif
     <section class="flex flex-wrap items-end justify-between gap-6 mb-8">
         <div>
             @if ($last)
