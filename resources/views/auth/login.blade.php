@@ -14,7 +14,7 @@
                 <button class="act w-full justify-between">دخول<i><x-icon name="arrow-left" /></i></button></form>
             <x-install-button class="mt-4" />
             <p class="text-sm text-mute mt-4">نسيت كلمة المرور؟ اطلب من الإدارة كلمة جديدة.</p>
-            @if (Route::has('landing'))<a class="quiet" href="{{ route('landing') }}">عن النادي</a>@endif
+            <div class="flex justify-center gap-6"><a class="quiet" href="{{ route('landing') }}">عن النادي</a><a class="quiet" href="{{ route('privacy') }}">سياسة الخصوصية</a></div>
         </section>
     </main>
     <x-install-sheet />

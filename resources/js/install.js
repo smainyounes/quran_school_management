@@ -5,7 +5,8 @@ import { drawer, show } from './drawer';
 const KEY = 'install-later', DAYS = 14;
 const sheet = document.getElementById('tpl-install');
 const phone = matchMedia('(pointer: coarse) and (max-width: 1023px)');
-let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+    || /; wv\)/.test(navigator.userAgent); // already inside the store app
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 if (document.querySelector('link[rel=manifest]')) navigator.serviceWorker?.register('/sw.js').catch(() => {});

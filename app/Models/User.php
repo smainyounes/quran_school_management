@@ -32,6 +32,12 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::deleted(fn (self $user) => Activity::forget($user->getOriginal('name')));
+        static::updated(fn (self $user) => $user->wasChanged('name') && Activity::forget($user->getOriginal('name')));
+    }
+
     protected function email(): Attribute
     {
         return Attribute::set(fn (string $value) => mb_strtolower(trim($value)));

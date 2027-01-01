@@ -37,5 +37,6 @@
     <template id="tpl-account"><x-drawer :title="$name">
         <p class="text-mute mb-4">{{ $user?->role->label() ?? 'طالب' }}</p><x-nav-links :items="Navigation::extra()" />
         <div class="flex flex-col items-start mt-3"><x-install-button /><a href="{{ route('password.edit') }}" data-drawer class="quiet"><x-icon name="lock-key" />تغيير كلمة المرور</a>
+        <a href="{{ route('privacy') }}" class="quiet"><x-icon name="shield-check" />سياسة الخصوصية وحذف الحساب</a>
         <form method="post" action="{{ route('logout') }}">@csrf<button class="quiet bad"><x-icon name="sign-out" />تسجيل الخروج</button></form></div></x-drawer></template>
 </x-layout.base>

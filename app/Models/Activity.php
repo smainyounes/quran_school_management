@@ -12,9 +12,19 @@ class Activity extends Model
 
     protected $fillable = ['icon', 'text', 'circle_id', 'user_id', 'created_at'];
 
+    /** The privacy policy states this period. */
+    private const KEPT_DAYS = 30;
+
     public static function record(string $icon, string $text, ?int $circleId = null): void
     {
         static::create(['icon' => $icon, 'text' => $text, 'circle_id' => $circleId, 'user_id' => auth()->id()]);
+        static::where('created_at', '<', now()->subDays(self::KEPT_DAYS))->delete();
+    }
+
+    /** A deleted person's name must not live on in the notifications. */
+    public static function forget(string $name): void
+    {
+        static::whereLike('text', '%: '.addcslashes($name, '%_\\'))->delete();
     }
 
     public function scopeVisibleTo(Builder $query, User $user): void

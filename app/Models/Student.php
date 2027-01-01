@@ -27,7 +27,14 @@ class Student extends Authenticatable
 
     protected static function booted(): void
     {
+        static::deleted(self::forgetName(...));
+        static::updated(fn (self $student) => $student->wasChanged('first_name', 'last_name') && self::forgetName($student));
         static::saving(fn (self $student) => $student->search = Arabic::plain($student->fullName().' '.$student->registration_number));
+    }
+
+    protected static function forgetName(self $student): void
+    {
+        Activity::forget($student->getOriginal('first_name').' '.$student->getOriginal('last_name'));
     }
 
     protected function casts(): array
